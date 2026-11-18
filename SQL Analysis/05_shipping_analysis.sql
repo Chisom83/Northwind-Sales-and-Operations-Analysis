@@ -34,15 +34,9 @@ SELECT
     COUNT(
         CASE
             WHEN shipped_date > required_date THEN 1
-        END
-    ) AS late_orders,
-    ROUND(
-        (
-            COUNT(CASE WHEN shipped_date > required_date THEN 1 END)::NUMERIC
-            / NULLIF(COUNT(*), 0)
-        ) * 100,
-        2
-    ) AS late_shipping_percentage
+        END) AS late_orders,
+    ROUND((COUNT(CASE WHEN shipped_date > required_date THEN 1 END)::NUMERIC/ NULLIF(COUNT(*), 0)) * 100,
+        2) AS late_shipping_percentage
 FROM orders;
 
 -- Q33: What is the average number of days between order placement and shipment?

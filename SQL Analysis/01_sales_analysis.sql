@@ -147,4 +147,4 @@ ON p.product_id = od.product_id
 INNER JOIN orders AS o
 ON od.order_id = o.order_id
 GROUP BY EXTRACT(YEAR FROM o.order_date)
-ORDER BY order_year;
+ORDER BY order_year DESC;
