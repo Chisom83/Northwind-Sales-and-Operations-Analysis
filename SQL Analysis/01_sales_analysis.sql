@@ -79,35 +79,8 @@ GROUP BY DATE_TRUNC('month', o.order_date)
 ORDER BY Lowest_monthly_revenue ASC
 LIMIT 1);
 
---OR
-WITH monthly_revenue AS (
-    SELECT
-        DATE_TRUNC('month', o.order_date) AS revenue_month,
-        SUM(p.unit_price * od.quantity * (1 - od.discount)) AS total_revenue
-    FROM orders AS o
-    INNER JOIN order_detail AS od
-    ON o.order_id = od.order_id
-	INNER JOIN product AS p
-	ON p.product_id = od.product_id
-    GROUP BY DATE_TRUNC('month', o.order_date))
-(SELECT
-        TO_CHAR(revenue_month, 'Month YYYY') AS revenue_month,
-        ROUND(total_revenue::NUMERIC, 2) AS total_revenue,
-        'Highest Revenue' AS Revenue_Status
-    FROM monthly_revenue
-    ORDER BY total_revenue DESC
-    LIMIT 1)
-UNION ALL
-(SELECT
-        TO_CHAR(revenue_month, 'Month YYYY') AS revenue_month,
-        ROUND(total_revenue::NUMERIC, 2) AS total_revenue,
-        'Lowest Revenue' AS Revenue_Status
-    FROM monthly_revenue
-    ORDER BY total_revenue ASC
-    LIMIT 1);
-
 -- Q8: What is the month-over-month revenue change?
-WITH monthly_sales AS (
+WITH monthly_revenue AS (
     SELECT
         DATE_TRUNC('month', o.order_date) AS sales_month,
         SUM(p.unit_price * od.quantity * (1 - od.discount)) AS monthly_revenue
@@ -130,10 +103,8 @@ SELECT
     ROUND(monthly_revenue::NUMERIC, 2) AS monthly_revenue,
     ROUND(previous_month_revenue::NUMERIC, 2) AS previous_month_revenue,
     ROUND((monthly_revenue - previous_month_revenue)::NUMERIC, 2) AS revenue_change,
-    ROUND(
-        ((monthly_revenue - previous_month_revenue) / NULLIF(previous_month_revenue, 0) * 100)::NUMERIC,
-        2
-    ) AS percentage_change
+    ROUND(((monthly_revenue - previous_month_revenue) / NULLIF(previous_month_revenue, 0) * 100)
+    ::NUMERIC,2) AS percentage_change
 FROM revenue_changes
 ORDER BY sales_month;
 

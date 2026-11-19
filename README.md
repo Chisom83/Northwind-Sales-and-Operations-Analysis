@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-This project analyses sales and operational data from Northwind Trading Company, a fictional wholesale distribution business. Using PostgreSQL, I explored the company's data to understand sales performance, product trends, customer purchasing behaviour, employee performance, and shipping operations.
+This project analyses sales and operational data from Northwind Trading Company, a wholesale distribution business. Using PostgreSQL, I explored the company's data to understand sales performance, product trends, customer purchasing behaviour, employee performance, and shipping operations.
 
 The analysis involved writing SQL queries to answer 36 business questions and identify useful insights that can support business decision-making.
 
@@ -13,7 +13,7 @@ The analysis involved writing SQL queries to answer 36 business questions and id
 
 Northwind Trading Company needs a clearer understanding of its sales performance and daily operations. Without analysing its historical data, it may be difficult to identify high-performing products, understand customer purchasing patterns, evaluate employee contributions, and monitor shipping performance.
 
-The business therefore needs a data-driven analysis to identify performance trends, highlight operational challenges, and provide recommendations for improvement.
+The business needs a data analysis to identify performance trends, highlight operational challenges, and provide recommendations for improvement.
 
 
 ## Project Objectives
@@ -37,14 +37,14 @@ The objectives of this project are to:
 
 ## Dataset Overview
 
-The project uses the Northwind sample database, which contains historical sales and operational records for a fictional wholesale distribution company.
+The project uses the Northwind dataset, which contains historical sales and operational records for a fictional wholesale distribution company.
 
 The database consists of seven tables:
 
 - **Customer:** Contains customer and company information.
 - **Product:** Contains product details and unit prices.
 - **Categories:** Contains product category information.
-- **Orders:** Contains order dates, customer details, employee assignments, and shipping information.
+- **Orders:** Contains order dates, customer details, employee id, and shipping information.
 - **Order Detail:** Contains products purchased, quantities, unit prices, and discounts for each order.
 - **Employee:** Contains employee information.
 - **Shipper:** Contains shipping company information.
@@ -72,42 +72,49 @@ The analysis was organised into five business areas, covering 36 business questi
 Examined total revenue, order volume, customer count, average order value, monthly revenue trends, and annual performance.
 
 ### 2. Product and Category Performance (Q10–Q17)
-Analysed revenue by product and category, top- and low-performing products, sales contribution, and discount patterns.
+Analysed revenue by product and category, top- and low-performing products, revenue contribution, and discount patterns.
 
 ### 3. Customer Performance and Behaviour (Q18–Q24)
 Examined top customers, revenue contribution, country-level performance, purchasing frequency, and inactive customers.
 
 ### 4. Employee Performance (Q25–Q29)
-Evaluated employee performance using order volume, revenue generated, average order value, and revenue contribution.
+Evaluated employee performance using order volume, revenue generated, average order value by employee, and revenue contribution.
 
 ### 5. Shipping and Operational Performance (Q30–Q36)
 Analysed order distribution across shippers, late shipments, shipping duration, and freight costs.
-
+ 
 
 ## Key Findings
 
 The analysis revealed the following:
 
-- **Sales Performance:** The company generated total revenue of 1,131,114.86 from 700 orders, with an average order value of 1,615.88.
-- **Product Performance:** Beverages and Dairy Products were the highest revenue-generating categories, contributing a combined 40.34% of total revenue.
-- **Customer Performance:** The top 10 customers contributed approximately 43% of total revenue.
-- **Employee Performance:** The top three employees accounted for 57.06% of total revenue.
-- **Shipping Performance:** 162 out of 700 orders (23.14%) were shipped after their required dates.
+- **Sales Performance:** The company generated total revenue of 1,131,114.86 from 700 orders, with 89 unique customers and 43,182 units sold. The average order value was 1,615.88.
+- March 2015 recorded the highest monthly revenue of 90,916.52, while May 2015 recorded the lowest at 5,706.00.
+- Revenue increased by 49.07% in 2014 compared with 2013, while it decreased by 29.94% in 2015 compared with 2014. However, 2013 and 2015 cover half of the years.
 
+- **Product Performance:** Beverages and Dairy Products were the highest revenue-generating categories, contributing a combined 40.34% of total revenue.
+- The top five products contributed 30.80% of total revenue.
+- Orders without discounts generated more revenue and had higher quantities sold than orders with discounts, suggesting that discounted orders did not necessarily generate higher sales.
+
+- **Customer Performance:** The top 10 customers contributed approximately 43% of total revenue, indicating that a significant portion of the company's revenue comes from a relatively small group of customers.
+
+- **Employee Performance:** The top three employees accounted for 57.06% of total revenue, showing that a substantial share of revenue was generated through their sales activities.
+
+- **Shipping Performance:** A total of 162 out of 700 orders (23.14%) were shipped after their required dates. Among the three shipping companies, United Package had the highest late-shipment rate at 24.64%, followed by Speedy Express at 24.27% and Federal Shipping at 20.18%.
 
 ## Business Recommendations
 
 Based on the findings, the following actions are recommended:
 
-1. **Improve Shipping Performance:** Investigate the causes of late shipments and review the performance of shipping partners to reduce delays.
+1. **Improve Shipping Performance:** Investigate the causes of late shipments and review shipping partner performance. Work with shipping companies to identify delays and improve order fulfilment timelines.
 
-2. **Strengthen Customer Retention:** Develop strategies to maintain relationships with high-value customers and encourage repeat purchases from less active customers.
+2. **Strengthen Customer Retention:** Develop strategies to maintain relationships with high-value customers while encouraging repeat purchases from less active customers. This can help reduce dependence on a small group of customers and support revenue growth.
 
-3. **Optimise Product Performance:** Maintain the availability of high-revenue products while reviewing the performance of products with low revenue contribution.
+3. **Optimise Product Performance:** Maintain the availability of high-revenue products while reviewing the performance of lower-revenue products. Identify opportunities to improve product visibility, demand and sales.
 
-4. **Review Employee Performance:** Study the working practices of employees with strong revenue and order performance to identify practices that could be shared across the team.
+4. **Review Employee Performance:** Examine the sales practices of employees with strong revenue and order performance to identify effective approaches that could be shared across the team.
 
-5. **Monitor Sales Trends:** Regularly track revenue and order patterns to identify changes in business performance and support better planning.
+5. **Monitor Sales Trends:** Regularly track revenue and order patterns to identify changes in business performance and support better sales forecasting and inventory planning.
 
 
 ## Conclusion

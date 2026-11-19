@@ -11,10 +11,8 @@ SELECT
     COUNT(o.order_id) AS total_orders
 FROM shipper AS s
 INNER JOIN orders AS o
-    ON s.shipper_id = o.shipper_id
-GROUP BY
-    s.shipper_id,
-    s.company_name
+ON s.shipper_id = o.shipper_id
+GROUP BY s.shipper_id, s.company_name
 ORDER BY total_orders DESC;
 
 -- Q31: Which orders were shipped after their required dates, and how many days late were they?
@@ -42,14 +40,12 @@ FROM orders;
 -- Q33: What is the average number of days between order placement and shipment?
 SELECT
     COUNT(shipped_date) AS total_shipped_orders,
-    ROUND(
-        AVG(shipped_date - order_date)::NUMERIC,
-        2
-    ) AS avg_days_to_ship
+    ROUND(AVG(shipped_date - order_date)::NUMERIC,2) AS avg_days_to_ship
 FROM orders
 WHERE shipped_date IS NOT NULL;
 
 -- Q34: Which shipping company has the highest late shipment rate?
+
 SELECT
     s.shipper_id,
     s.company_name,
@@ -57,21 +53,13 @@ SELECT
     COUNT(
         CASE
             WHEN o.shipped_date > o.required_date THEN 1
-        END
-    ) AS late_orders,
-    ROUND(
-        (
-            COUNT(CASE WHEN o.shipped_date > o.required_date THEN 1 END)::NUMERIC
-            / NULLIF(COUNT(o.order_id), 0)
-        ) * 100,
-        2
-    ) AS late_shipping_percentage
+        END) AS late_orders,
+    ROUND((COUNT(CASE WHEN o.shipped_date > o.required_date THEN 1 END)::NUMERIC
+            / NULLIF(COUNT(o.order_id), 0)) * 100,2) AS late_shipping_percentage
 FROM shipper AS s
 INNER JOIN orders AS o
-    ON s.shipper_id = o.shipper_id
-GROUP BY
-    s.shipper_id,
-    s.company_name
+ON s.shipper_id = o.shipper_id
+GROUP BY s.shipper_id, s.company_name
 ORDER BY late_shipping_percentage DESC;
 
 -- Q35: Which orders have the highest freight costs?
@@ -94,8 +82,6 @@ SELECT
     ROUND(AVG(o.freight)::NUMERIC, 2) AS avg_freight_cost
 FROM shipper AS s
 INNER JOIN orders AS o
-    ON s.shipper_id = o.shipper_id
-GROUP BY
-    s.shipper_id,
-    s.company_name
+ON s.shipper_id = o.shipper_id
+GROUP BY s.shipper_id, s.company_name
 ORDER BY avg_freight_cost DESC;

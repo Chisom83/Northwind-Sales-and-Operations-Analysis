@@ -47,32 +47,24 @@ WITH category_revenue AS (
     SELECT
         c.category_id,
         c.category_name,
-        SUM(p.unit_price * od.quantity * (1 - od.discount)) AS category_total
+        SUM(p.unit_price * od.quantity * (1 - od.discount)) AS total_revenue
     FROM categories AS c
     INNER JOIN product AS p
-        ON c.category_id = p.category_id
+    ON c.category_id = p.category_id
     INNER JOIN order_detail AS od
-        ON p.product_id = od.product_id
-    GROUP BY
-        c.category_id,
-        c.category_name
+    ON p.product_id = od.product_id
+    GROUP BY c.category_id, c.category_name
 ),
-
 overall_revenue AS (
     SELECT
-        SUM(category_total) AS company_total
-    FROM category_revenue
-)
-
+        SUM(total_revenue) AS company_total
+    FROM category_revenue)
 SELECT
     cr.category_name,
-    ROUND(cr.category_total::NUMERIC, 2) AS category_revenue,
-    ROUND(
-        (cr.category_total / NULLIF(orv.company_total, 0) * 100)::NUMERIC,
-        2
-    ) AS percentage_contribution
+    ROUND(cr.total_revenue::NUMERIC, 2) AS category_revenue,
+    ROUND((cr.total_revenue / NULLIF(ovr.company_total, 0) * 100)::NUMERIC,2) AS percentage_contribution
 FROM category_revenue AS cr
-CROSS JOIN overall_revenue AS orv
+CROSS JOIN overall_revenue AS ovr
 ORDER BY percentage_contribution DESC;
 
 -- Q14: Which products have the highest quantities sold?
@@ -94,32 +86,25 @@ WITH product_revenue AS (
         SUM(p.unit_price * od.quantity * (1 - od.discount)) AS total_revenue
     FROM product AS p
     INNER JOIN order_detail AS od
-        ON p.product_id = od.product_id
-    GROUP BY
-        p.product_id,
-        p.product_name
+    ON p.product_id = od.product_id
+    GROUP BY p.product_id, p.product_name
 ),
-
 top_five_products AS (
     SELECT *
     FROM product_revenue
     ORDER BY total_revenue DESC
     LIMIT 5
 ),
-
 revenue_summary AS (
     SELECT
         SUM(total_revenue) AS company_revenue
     FROM product_revenue
 )
-
 SELECT
     ROUND(SUM(tfp.total_revenue)::NUMERIC, 2) AS top_five_revenue,
     ROUND(rs.company_revenue::NUMERIC, 2) AS total_company_revenue,
-    ROUND(
-        (SUM(tfp.total_revenue) / NULLIF(rs.company_revenue, 0) * 100)::NUMERIC,
-        2
-    ) AS percentage_contribution
+    ROUND((SUM(tfp.total_revenue) / NULLIF(rs.company_revenue, 0) * 100)::NUMERIC,
+        2) AS percentage_contribution
 FROM top_five_products AS tfp
 CROSS JOIN revenue_summary AS rs
 GROUP BY rs.company_revenue;
@@ -140,14 +125,11 @@ SELECT
     od.discount,
     ROUND((od.discount * 100)::NUMERIC, 2) AS discount_percentage,
     SUM(od.quantity) AS total_quantity,
-    ROUND(
-        SUM(p.unit_price * od.quantity * (1 - od.discount))::NUMERIC,
-        2
-    ) AS total_revenue,
+    ROUND(SUM(p.unit_price * od.quantity * (1 - od.discount))::NUMERIC, 2 ) AS total_revenue,
     COUNT(*) AS total_order_details
 FROM product AS p
 INNER JOIN order_detail AS od
-    ON p.product_id = od.product_id
+ON p.product_id = od.product_id
 GROUP BY od.discount
 ORDER BY od.discount;
 
