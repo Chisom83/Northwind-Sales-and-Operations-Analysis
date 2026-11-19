@@ -64,6 +64,14 @@ The setup process involved:
 The dataset was already cleaned before the analysis began.
 
 
+## How to Run This Project
+1. **Download the Project:** Clone or download this GitHub repository to your computer.
+2. **Create a Database:** Open PostgreSQL using pgAdmin and create a new database for the Northwind project.
+3. **Create the Tables:** Open `Database Setup/01_create_tables.sql` in pgAdmin and execute the script to create the seven database tables.
+4. **Import the Dataset:** Import each CSV file from the `Dataset` folder into its corresponding PostgreSQL table.
+5. **Run the SQL Analysis:** Open the SQL files in the `SQL Analysis` folder and execute the queries to explore sales, products, customers, employees, and shipping performance.
+
+
 ## SQL Business Analysis
 
 The analysis was organised into five business areas, covering 36 business questions.
@@ -121,9 +129,17 @@ Based on the findings, the following actions are recommended:
 
 This project demonstrates how PostgreSQL and SQL can be used to analyse business data and answer practical business questions.
 
-Through the analysis of 36 business questions, I identified important patterns in sales, product performance, customer behaviour, employee contributions, and shipping operations.
+Through the analysis of 36 business questions, I identified important patterns in sales performance, product performance, customer behaviour, employee contributions, and shipping operations.
 
-The findings provide useful insights into the company's performance and highlight areas where management can make improvements.
+The findings provided useful insights into the company's performance and formed the basis for the practical business recommendations. The project demonstrates how SQL analysis can support data-driven decision-making and help organisations identify areas for improvements.
+
+
+## Project Limitations
+1. **Profitability Analysis:** The dataset does not contain product cost information. Therefore, profit and profit margins could not be calculated. The analysis focuses on revenue rather than profitability.
+
+2. **Delivery Performance:** The dataset contains order dates, required dates, and shipped dates, but no actual delivery dates. Therefore, the analysis measures shipments made after their required dates rather than confirmed late customer deliveries.
+
+3. **Time Period:** The dataset covers July 2013 to May 2015. Since 2013 and 2015 are partial years, annual revenue comparisons was interpreted with caution.
 
 ## Project Screenshots
 ### 1. Total Revenue
