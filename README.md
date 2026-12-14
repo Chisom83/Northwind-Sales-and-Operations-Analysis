@@ -133,14 +133,6 @@ Through the analysis of 36 business questions, I identified important patterns i
 
 The findings provided useful insights into the company's performance and formed the basis for the practical business recommendations. The project demonstrates how SQL analysis can support data-driven decision-making and help organisations identify areas for improvements.
 
-
-## Project Limitations
-1. **Profitability Analysis:** The dataset does not contain product cost information. Therefore, profit and profit margins could not be calculated. The analysis focuses on revenue rather than profitability.
-
-2. **Delivery Performance:** The dataset contains order dates, required dates, and shipped dates, but no actual delivery dates. Therefore, the analysis measures shipments made after their required dates rather than confirmed late customer deliveries.
-
-3. **Time Period:** The dataset covers July 2013 to May 2015. Since 2013 and 2015 are partial years, annual revenue comparisons was interpreted with caution.
-
 ## Project Screenshots
 ### 1. Total Revenue
 ![Total Revenue](Screenshots/01_total_revenue.png)
